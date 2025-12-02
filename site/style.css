@@ -1,0 +1,548 @@
+/* --------------------------------------------------
+   FONTES
+-------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Montserrat:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0c0c0c;
+    color: #e6e6e6;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --------------------------------------------------
+   NAVBAR
+-------------------------------------------------- */
+.topbar {
+    width: 100%;
+    background: #0c0c0c;
+    padding: 18px 0;
+    border-bottom: 1px solid #1a1a1a;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.topbar .container {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar .logo {
+    height: 60px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+}
+
+.menu a {
+    margin-left: 28px;
+    text-decoration: none;
+    color: #f0f0f0;
+    font-weight: 300;
+    font-size: 1rem;
+    transition: 0.2s;
+    letter-spacing: .5px;
+}
+
+.menu a:hover {
+    color: #bdbdbd;
+}
+
+/* --------------------------------------------------
+   HERO
+-------------------------------------------------- */
+.hero {
+    height: 85vh;
+    background: url('images/hero.png') center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 700px;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+.button {
+    padding: 14px 30px;
+    border: 1px solid #fff;
+    color: #fff;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* Botão pequeno saiba mais */
+.small-btn {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    padding: 8px 18px;
+}
+
+/* --------------------------------------------------
+   SEÇÕES
+-------------------------------------------------- */
+.section {
+    width: 90%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 110px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.3rem;
+    font-weight: 400;
+    color: #fff;
+    margin-bottom: 60px;
+    letter-spacing: 1px;
+}
+
+/* --------------------------------------------------
+   /* --------------------------------------------------
+   ARTISTAS E OUTROS PROFISSIONAIS
+-------------------------------------------------- */
+.artists-grid,
+.other-pro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    justify-items: center;
+    margin-bottom: 60px;
+}
+
+.artist-card,
+.other-pro-card {
+    background: #141414;
+    border: 1px solid #1f1f1f;
+    border-radius: 14px;
+    text-align: center;
+    padding: 20px 15px;
+    width: 100%;
+    max-width: 220px;
+    transition: 0.3s;
+}
+
+.artist-card:hover,
+.other-pro-card:hover {
+    transform: translateY(-5px);
+    background: #181818;
+}
+
+.artist-card img,
+.other-pro-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #222;
+    margin-bottom: 15px;
+}
+
+.artist-card h3,
+.other-pro-card h3 {
+    color: #fff;
+    font-weight: 400;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.artist-card p,
+.other-pro-card p {
+    color: #b5b5b5;
+    font-size: 0.95rem;
+    margin-bottom: 12px; /* espaço entre o texto e o botão */
+}
+
+.artist-card .btn-instagram,
+.other-pro-card .btn-instagram {
+    display: inline-block;
+    margin-top: 8px; /* espaço extra caso necessário */
+    padding: 8px 18px;
+    background: #e53935;
+    color: #fff;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.artist-card .btn-instagram:hover,
+.other-pro-card .btn-instagram:hover {
+    background: #ff6161;
+    color: #fff;
+}
+
+/* --------------------------------------------------
+   GALERIA
+-------------------------------------------------- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    border-radius: 12px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.04);
+}
+
+/* Lightbox */
+#lightbox {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.85);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:10000;
+}
+
+#lightbox img {
+    max-width:90%;
+    max-height:90%;
+    border-radius:10px;
+}
+
+/* --------------------------------------------------
+   SERVIÇOS
+-------------------------------------------------- */
+.services-section {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.services-intro {
+    font-size: 1.1rem;
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.services-subtext {
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+    color: #aaa;
+    font-size: 0.95rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.service-card {
+    background: #141414;
+    border: 1px solid #222;
+    border-radius: 16px;
+    padding: 35px 25px;
+    text-align: left;
+    transition: .3s;
+}
+
+.service-card:hover {
+    background: #1a1a1a;
+}
+
+.service-card h3 {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #bdbdbd;
+    margin-bottom: 20px;
+}
+
+.service-card ul {
+    padding-left: 18px;
+    margin-bottom: 25px;
+}
+
+.service-card ul li {
+    color: #c7c7c7;
+    margin-bottom: 6px;
+}
+
+/* --------------------------------------------------
+   FAQ
+-------------------------------------------------- */
+.faq-section {
+    text-align: center;
+    padding: 80px 0;
+}
+
+.faq-subtitle {
+    display: block;
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-bottom: 15px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+.faq-text {
+    max-width: 750px;
+    margin: 0 auto 50px auto;
+    color: #ccc;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.faq-list {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    background: #141414;
+    border: 1px solid #232323;
+    padding: 25px 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    transition: 0.3s;
+    text-align: left;
+}
+
+.faq-item:hover {
+    background: #1a1a1a;
+}
+
+.faq-question {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.faq-answer {
+    color: #bbb;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* Ícone de interrogação */
+.faq-question::before {
+    content: "?";
+    font-weight: 600;
+    color: #e53935;
+    background: #1f1f1f;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+/* --------------------------------------------------
+   CONTATO
+-------------------------------------------------- */
+.contact-section {
+    text-align: center; /* garante centralização do conteúdo */
+    padding: 80px 20px; /* espaço interno consistente */
+}
+
+.contact-section p {
+    color: #ccc;
+    margin-bottom: 30px; /* espaço entre o texto e o botão */
+    font-size: 1rem;
+}
+
+.contact-section .button {
+    display: inline-block; /* deixa o botão do tamanho do conteúdo */
+    padding: 14px 28px;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: 1px solid #fff;
+    text-decoration: none;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.contact-section .button:hover {
+    background: #fff;
+    color: #000;
+}
+
+
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+.footer {
+    text-align: center;
+    padding: 40px 0;
+    color: #666;
+    font-size: .9rem;
+    border-top: 1px solid #1a1a1a;
+    margin-top: 60px;
+}
+
+/* --------------------------------------------------
+   RESPONSIVO
+-------------------------------------------------- */
+@media (max-width: 768px) {
+    .menu {
+        display: none;
+    }
+
+    .topbar {
+        padding: 10px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .artists-grid, .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    height: 3px;
+    width: 25px;
+    background: #fff;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+/* Transformação do ícone quando ativo */
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0c0c0c;
+        padding: 15px 0;
+        text-align: center;
+    }
+
+    .menu.active {
+        display: flex;
+    }
+
+    .menu a {
+        margin: 12px 0;
+    }
+}
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #000;
+}
+
+.lightbox .close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 3rem;
+    color: #fff;
+    cursor: pointer;
+}
